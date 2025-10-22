@@ -1,0 +1,13 @@
+{
+  "cSpell.ignoreWords": ["TRENDLAMA"],
+  "files.exclude": {
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    "**/.idea": true,
+    "**/.vscode": true,
+    "**/node_modules": false
+  }
+}

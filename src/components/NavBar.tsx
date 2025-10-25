@@ -9,7 +9,7 @@ const NavBar = () => {
     <nav className="flex items-center justify-between border-b border-gray-300 pb-4">
       <Link href="/" className="flex items-center">
         <Image src={'/logo.png'} alt="logo" width={32} height={32} />
-        <h1 className="hidden md:block  text-lg font-medium tracking-wider">TRENDLAMA.</h1>
+        <h1 className="hidden md:block  text-lg font-medium tracking-wider">TRENDSTORE.</h1>
       </Link>
 
       <div className="flex items-center gap-4 cursor-pointer">

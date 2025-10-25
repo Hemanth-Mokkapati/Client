@@ -14,6 +14,23 @@ import ProductInteraction from '@/components/ProductInteraction';
 import { products } from '@/components/ProductList';
 import Image from 'next/image';
 
+export const generateMetadata = async ({ params }: { params: Promise<{ id: string }> }) => {
+  const { id } = await params;
+
+  // Later, fetch product details from a database or API
+  const product = products.find((p) => p.id === Number(id));
+  if (!product) {
+    return {
+      title: 'Product Not Found',
+      description: 'The requested product does not exist.',
+    };
+  }
+  return {
+    title: product.name,
+    description: product.description,
+  };
+};
+
 const ProductPage = async ({
   params,
   searchParams,

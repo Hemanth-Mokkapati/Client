@@ -13,7 +13,8 @@ export type ProductType = {
   };
 };
 
-export type CartProductType = ProductType & {
+export type CartProductType = Omit<ProductType, 'id'> & {
+  id: string;
   quantity: number;
   selectedSize: string;
   selectedColor: string;
@@ -96,3 +97,11 @@ export const paymentFormSchema = z.object({
 });
 
 export type PaymentFormInputsType = z.infer<typeof paymentFormSchema>;
+
+export type CartStoreType = {
+  cart: CartProductType[];
+  hasHydrated: boolean;
+  addToCart: (product: CartProductType) => void;
+  removeFromCart: (product: CartProductType) => void;
+  clearCart: () => void;
+};

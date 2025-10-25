@@ -2,9 +2,11 @@
 
 import Payment from '@/components/Payment';
 import ShippingForm from '@/components/ShippingForm';
-import { CartProductType, ShippingFormInputsType } from '@/types';
+import useCartStore from '@/stores/cartStore';
+import { ShippingFormInputsType } from '@/types';
 import { ArrowRight, Trash2 } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 
@@ -23,61 +25,61 @@ const steps = [
   },
 ];
 
-const cartItems: CartProductType[] = [
-  {
-    id: 1,
-    name: 'Adidas CoreFit T-Shirt',
-    shortDescription:
-      'Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.',
-    description:
-      'Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.',
-    price: 39.9,
-    sizes: ['s', 'm', 'l', 'xl', 'xxl'],
-    colors: ['gray', 'purple', 'green'],
-    images: {
-      gray: '/products/1g.png',
-      purple: '/products/1p.png',
-      green: '/products/1gr.png',
-    },
-    quantity: 1,
-    selectedSize: 'm',
-    selectedColor: 'gray',
-  },
-  {
-    id: 2,
-    name: 'Puma Ultra Warm Zip',
-    shortDescription:
-      'Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.',
-    description:
-      'Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.',
-    price: 59.9,
-    sizes: ['s', 'm', 'l', 'xl'],
-    colors: ['gray', 'green'],
-    images: { gray: '/products/2g.png', green: '/products/2gr.png' },
-    quantity: 1,
-    selectedSize: 'xl',
-    selectedColor: 'gray',
-  },
-  {
-    id: 3,
-    name: 'Nike Air Essentials Pullover',
-    shortDescription:
-      'Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.',
-    description:
-      'Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.',
-    price: 69.9,
-    sizes: ['s', 'm', 'l'],
-    colors: ['green', 'blue', 'black'],
-    images: {
-      green: '/products/3gr.png',
-      blue: '/products/3b.png',
-      black: '/products/3bl.png',
-    },
-    quantity: 1,
-    selectedSize: 'l',
-    selectedColor: 'black',
-  },
-];
+// const cartItems: CartProductType[] = [
+//   {
+//     id: 1,
+//     name: 'Adidas CoreFit T-Shirt',
+//     shortDescription:
+//       'Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.',
+//     description:
+//       'Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.',
+//     price: 39.9,
+//     sizes: ['s', 'm', 'l', 'xl', 'xxl'],
+//     colors: ['gray', 'purple', 'green'],
+//     images: {
+//       gray: '/products/1g.png',
+//       purple: '/products/1p.png',
+//       green: '/products/1gr.png',
+//     },
+//     quantity: 1,
+//     selectedSize: 'm',
+//     selectedColor: 'gray',
+//   },
+//   {
+//     id: 2,
+//     name: 'Puma Ultra Warm Zip',
+//     shortDescription:
+//       'Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.',
+//     description:
+//       'Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.',
+//     price: 59.9,
+//     sizes: ['s', 'm', 'l', 'xl'],
+//     colors: ['gray', 'green'],
+//     images: { gray: '/products/2g.png', green: '/products/2gr.png' },
+//     quantity: 1,
+//     selectedSize: 'xl',
+//     selectedColor: 'gray',
+//   },
+//   {
+//     id: 3,
+//     name: 'Nike Air Essentials Pullover',
+//     shortDescription:
+//       'Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.',
+//     description:
+//       'Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.',
+//     price: 69.9,
+//     sizes: ['s', 'm', 'l'],
+//     colors: ['green', 'blue', 'black'],
+//     images: {
+//       green: '/products/3gr.png',
+//       blue: '/products/3b.png',
+//       black: '/products/3bl.png',
+//     },
+//     quantity: 1,
+//     selectedSize: 'l',
+//     selectedColor: 'black',
+//   },
+// ];
 
 const page = () => {
   const [shippingForm, setShippingForm] = useState<ShippingFormInputsType>();
@@ -85,6 +87,8 @@ const page = () => {
   const router = useRouter();
 
   const activeStep = parseInt(searchParams.get('step') || '1');
+
+  const { cart, removeFromCart } = useCartStore();
 
   return (
     <div className='flex items-center justify-center flex-col gap-8 mt-12'>
@@ -117,11 +121,24 @@ const page = () => {
 
       <div className='w-full flex flex-col lg:flex-row gap-12 '>
         {/* Left Container --> steps*/}
+
         <div className='w-full lg:w-7/12 p-8 border-1 border-gray-200 shadow-md rounded-md  flex flex-col gap-8 '>
+          {!cart.length && (
+            <div className='flex items-center justify-center flex-col gap-4 my-auto'>
+              <p className='text-sm text-gray-500'>
+                Your cart is currently empty
+              </p>
+              <Link
+                href={'/'}
+                className='px-4 py-2 text-sm rounded-md shadow-md bg-gray-800 text-white hover:bg-gray-600 transition-all duration-300'>
+                Shop Now
+              </Link>
+            </div>
+          )}
           {activeStep === 1 ? (
-            cartItems.map((item) => (
+            cart.map((item) => (
               <div
-                key={item.id}
+                key={item.id + item.selectedSize + item.selectedColor}
                 className='flex items-center justify-between'>
                 {/* product details */}
                 <div className='flex gap-8'>
@@ -157,6 +174,7 @@ const page = () => {
                 {/* delete button */}
                 <button
                   type='button'
+                  onClick={() => removeFromCart(item)}
                   className='flex items-center justify-center bg-red-100 hover:bg-red-200 transition-all duration-300 text-red-400 w-8 h-8 rounded-full cursor-pointer '>
                   <Trash2 className='w-3 h-3 ' />
                 </button>
@@ -180,7 +198,7 @@ const page = () => {
               <p className=' text-gray-500'>SubTotal</p>
               <p className='font-medium'>
                 $
-                {cartItems
+                {cart
                   .reduce((acc, item) => acc + item.price * item.quantity, 0)
                   .toFixed(2)}
               </p>
@@ -201,7 +219,7 @@ const page = () => {
             <p>Total</p>
             <p>
               $
-              {cartItems
+              {cart
                 .reduce((acc, item) => acc + item.price * item.quantity, 0)
                 .toFixed(2)}
             </p>

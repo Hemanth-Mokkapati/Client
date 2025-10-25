@@ -4,7 +4,7 @@ import Categories from './Categories';
 import Filter from './Filter';
 import ProductCard from './ProductCard';
 
-const products: ProductType[] = [
+export const products: ProductType[] = [
   {
     id: 1,
     name: 'Adidas CoreFit T-Shirt',

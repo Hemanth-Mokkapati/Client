@@ -1,6 +1,7 @@
 import { paymentFormSchema } from '@/types';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowRight } from 'lucide-react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 
@@ -22,9 +23,7 @@ const PaymentForm = () => {
         onSubmit={handleSubmit(() => {})}
         className='flex flex-col gap-6                                                                                                                                                                                                                                                  '>
         <div className='flex flex-col gap-1'>
-          <label
-            htmlFor='cardHolder'
-            className='text-xs text-gray-500 font-medium'>
+          <label htmlFor='cardHolder' className='text-xs text-gray-500 font-medium'>
             Name On Card
           </label>
           <input
@@ -34,15 +33,11 @@ const PaymentForm = () => {
             {...register('cardHolder')}
             className='outline-none border-b border-gray-200 p-2 text-sm'
           />
-          {errors.cardHolder && (
-            <p className='text-xs text-red-500'>{errors.cardHolder.message}</p>
-          )}
+          {errors.cardHolder && <p className='text-xs text-red-500'>{errors.cardHolder.message}</p>}
         </div>
 
         <div className='flex flex-col gap-1'>
-          <label
-            htmlFor='cardNumber'
-            className='text-xs text-gray-500 font-medium'>
+          <label htmlFor='cardNumber' className='text-xs text-gray-500 font-medium'>
             Card Number
           </label>
           <input
@@ -52,15 +47,11 @@ const PaymentForm = () => {
             {...register('cardNumber')}
             className='outline-none border-b border-gray-200 p-2 text-sm'
           />
-          {errors.cardNumber && (
-            <p className='text-xs text-red-500'>{errors.cardNumber.message}</p>
-          )}
+          {errors.cardNumber && <p className='text-xs text-red-500'>{errors.cardNumber.message}</p>}
         </div>
 
         <div className='flex flex-col gap-1'>
-          <label
-            htmlFor='expirationDate'
-            className='text-xs text-gray-500 font-medium'>
+          <label htmlFor='expirationDate' className='text-xs text-gray-500 font-medium'>
             Expiration Date
           </label>
           <input
@@ -71,16 +62,12 @@ const PaymentForm = () => {
             className='outline-none border-b border-gray-200 p-2 text-sm'
           />
           {errors.expirationDate && (
-            <p className='text-xs text-red-500'>
-              {errors.expirationDate.message}
-            </p>
+            <p className='text-xs text-red-500'>{errors.expirationDate.message}</p>
           )}
         </div>
 
         <div className='flex flex-col gap-1'>
-          <label
-            htmlFor='cvv'
-            className='text-xs text-gray-500 font-medium'>
+          <label htmlFor='cvv' className='text-xs text-gray-500 font-medium'>
             CVV
           </label>
           <input
@@ -90,9 +77,13 @@ const PaymentForm = () => {
             {...register('cvv')}
             className='outline-none border-b border-gray-200 p-2 text-sm'
           />
-          {errors.cvv && (
-            <p className='text-xs text-red-500'>{errors.cvv.message}</p>
-          )}
+          {errors.cvv && <p className='text-xs text-red-500'>{errors.cvv.message}</p>}
+        </div>
+
+        <div className='flex gap-1 items-center mt-1'>
+          <Image src='/klarna.png' alt='klarna' width={50} height={25} className='rounded-md' />
+          <Image src='/cards.png' alt='cards' width={50} height={25} className='rounded-md' />
+          <Image src='/stripe.png' alt='stripe' width={50} height={25} className='rounded-md' />
         </div>
 
         <button
